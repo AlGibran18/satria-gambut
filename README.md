@@ -1,8 +1,12 @@
-# Satria Gambut 🌿🔥
+<p align="right"><strong>English</strong> | <a href="README.id.md">Bahasa Indonesia</a></p>
 
 <p align="center">
-  <img src="assets/textures/satria_gambut_logo.jpg" alt="Logo asli Satria Gambut" width="260" />
+  <img src="assets/textures/satria_gambut_logo.jpg" alt="Satria Gambut logo" width="200" />
 </p>
+
+<h1 align="center">Satria Gambut</h1>
+
+<p align="center">A 3D educational game about fighting peatland fires, both the flames you can see and the embers you can't.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Engine-Godot%204.7.2-478CBF?style=flat-square&logo=godotengine&logoColor=white" alt="Godot 4.7.2" />
@@ -12,216 +16,208 @@
   <img src="https://img.shields.io/badge/Mode-Offline-2E7D32?style=flat-square" alt="Offline" />
 </p>
 
-## Tentang game
+<p align="center">
+  <img src="docs/images/gameplay-third-person.webp" alt="Third-person view of a firefighter in a yellow helmet facing burning trees, with a minimap, water gauge and tool icons on screen" width="100%" />
+  <br />
+  <sub>Third-person view of a spreading fire. This scene was set up with a script.</sub>
+</p>
 
-**Satria Gambut** adalah proyek akhir Komputer Grafis berupa **simulasi 3D pemantauan risiko, pengendalian, dan pemadaman kebakaran lahan gambut** berbasis Godot Engine dan GDScript. Pemain bertugas meninjau peta risiko, mengatur sumber air, memasuki hutan, memadamkan api permukaan serta bara yang tersembunyi di bawah gambut, dan melindungi pos pengamatan.
+## About
 
-Game dapat dimainkan **secara offline**. Visualisasi risiko menggunakan **Peat Fire Vulnerability Index (PFVI)** sebagai pendekatan edukatif, bukan prediksi lapangan yang sudah tervalidasi. Dunia simulasi dibagi menjadi **16 × 16 petak** berukuran **3 m × 3 m**; setiap petak memiliki parameter seperti muka air tanah, kelembapan, hujan, suhu, ketebalan gambut, dan kondisi api.
+Peat fires are hard to put out because they can keep smouldering underground after the surface flames are gone. In Satria Gambut, the player studies a risk map, places water wells, then enters the forest to put out surface fires, find hidden embers and protect an observation post.
 
-### Alur permainan
+This is a four-person final project for a Computer Graphics course. The in-game text is in Indonesian.
 
-1. **Pilih skenario** pada menu utama dan tinjau tujuan operasi.
-2. **Perencanaan taktis:** periksa peta PFVI, cuaca, dan tentukan lokasi sumur air portabel.
-3. **Operasi lapangan:** masuk ke hutan melalui kamera FPS atau TPP; buat sekat api, semprot kebakaran permukaan, cari bara bawah gambut dengan Thermal, lalu lakukan injeksi air.
-4. **Navigasi dan pemantauan:** baca tactical radar, buka peta besar, gunakan panduan arah H, dan awasi stok air, hotspot, risiko, cuaca, dan karbon.
-5. **Evaluasi:** selesaikan misi sampai menang/kalah **atau hentikan secara sukarela** untuk melihat hasil sementara. Lihat grafik perubahan kondisi dan ekspor laporan misi.
+## Highlights
 
-## Fitur utama
+- **Two-layer fire model:** surface flames and underground embers spread by different rules on a 16 × 16 grid.
+- **Tools with different jobs:** firebreaks block spread, the water spray stops flames, and the peat lance injects water into embers.
+- **Risk planning:** a Peat Fire Vulnerability Index (PFVI) map helps the player place a limited number of wells.
+- **Crew and air support:** direct AI firefighters from the operations map and call one helicopter drop per mission.
+- **Changing weather:** wind, rain and heat change during a mission and affect how fire spreads.
+- **Mission analytics:** review a chart of the mission and export the data as CSV and JSON.
 
-### Simulasi kebakaran & strategi
-- **Model PFVI** untuk kategori risiko gambut, visualisasi peta perencanaan, dan informasi per petak.
-- **Cellular automata**: penyebaran api dipengaruhi kondisi gambut, kelembapan, angin, dan hujan; api permukaan dan bara bawah tanah ditangani secara berbeda.
-- **Tiga alat pemadaman**: `[1]` Sekat Api, `[2]` Semprot Air, dan `[3]` Tombak Gambut untuk injeksi bawah permukaan.
-- **Mode Thermal `[Tab]`** untuk menampilkan risiko dan mendeteksi bara tersembunyi.
-- **Pengelolaan air**: kapasitas tangki, sumur portabel dengan cadangan terbatas, dan pengisian ulang `[E]` saat dekat sumur.
-- **Tiga skenario**: *Bara Tersembunyi (Tutorial)*, *Sabangau Kritis (PFVI 282)*, dan *Musim El Niño (Ekstrem)*.
+## Screenshots
 
-### Regu pemadam dan bantuan udara
+| | |
+| :---: | :---: |
+| <img src="docs/images/water-spray-first-person.webp" alt="First-person view of a hose spraying water at a highlighted ground cell, with its moisture and water table shown" /><br />**First-person view:** spraying a burning cell | <img src="docs/images/thermal-peat-injection.webp" alt="Orange thermal view of the peat lance injecting water into a highlighted cell with underground embers" /><br />**Thermal view:** injecting water into hidden embers |
+| <img src="docs/images/helicopter-water-drop.webp" alt="Red helicopter releasing water over a smoky forest with flames between the trees" /><br />**Helicopter:** water drop, taken with a separate documentation camera | <img src="docs/images/pfvi-planning-map.webp" alt="Planning screen with a grid of yellow, orange and red risk cells and two placed wells" /><br />**PFVI planning:** risk map and well placement |
+| <img src="docs/images/operations-map.webp" alt="Operations map with burning cells, two wells, the observation post and a selected target area" /><br />**Operations map:** choosing a target for the crew or helicopter | <img src="docs/images/mission-analytics.webp" alt="Line chart of active hotspots and water used during a mission, with an export button" /><br />**Mission analytics:** chart data comes from a scripted demo |
 
-| Skenario | Dukungan regu | Syarat memanggil helikopter |
-| :--- | :--- | :--- |
-| **Bara Tersembunyi** | Dua penyemprot, satu pencari bara, dan satu pengawas. | Selesaikan 1 hotspot. |
-| **Sabangau Kritis** | Dua penyemprot menjaga jalur menuju sumur, dibantu satu pengawas. | Selesaikan 2 hotspot. |
-| **Musim El Niño** | Satu penyemprot dengan suplai lebih terbatas, dibantu dua pengawas. | Selesaikan 3 hotspot. |
+## How the fire simulation works
 
-Petugas patroli mengikuti rute mengelilingi posko. Untuk mengarahkan penyemprot, tekan **M**, pilih petak yang masih berapi, lalu klik **Prioritaskan area ini**.
+The world is a cellular automaton: a grid of 256 peat cells, each 3 m × 3 m. Every cell stores its water table, soil moisture, temperature, rainfall, peat depth, surface fire and underground ember level. The grid updates every 2.4 seconds, and fire can move to the four cells directly beside it.
 
-Setelah jumlah hotspot yang diselesaikan pemain mencapai syarat skenario, buka **Peta Operasi [M]**, pilih petak yang masih berapi, lalu klik **Panggil helikopter**. Peta menandai jalur jatuh air. Helikopter tersedia sekali per misi dan menyiram api permukaan di sepanjang lintasannya. Gunakan **Thermal [Tab]** dan **Tombak Gambut [3]** untuk menangani bara bawah permukaan.
+```mermaid
+flowchart TD
+    A[New tick: wells add moisture nearby] --> B{Surface fire or embers in this cell?}
+    B -- Surface fire --> C[Cell gets drier]
+    C --> D{Strong enough to spread?}
+    D -- Yes --> E{Is the neighbour damp?}
+    E -- Yes --> F[Neighbour dries out]
+    E -- No --> G[Chance to ignite based on wind, PFVI, rain and fire strength]
+    B -- Embers --> H[Soil gets drier]
+    H --> I[Chance to relight the surface if it is dry and flames are out]
+    H --> J[Chance to spread underground to dry, high-risk neighbours]
+    F --> K[Apply a limited number of new fires and embers]
+    G --> K
+    I --> K
+    J --> K
+    K --> L[Check win and loss conditions]
+```
 
-### Eksplorasi, karakter & lingkungan 3D
-- **FPS / TPP `[V]`**: perpindahan sudut pandang mata ke kamera belakang karakter menggunakan SpringArm3D.
-- **Karakter petugas pemadam 3D** dengan helm, visor, rompi, strip reflektif, radio, perlengkapan, dan tangki punggung.
-- **Animasi prosedural alat** dalam FPS/TPP: semprot air dan partikel nozzle, ayunan saat membuat sekat api, serta pose injeksi gambut; arah tangan dan alat disesuaikan dengan petak bidikan.
-- **Kustomisasi penampilan**: empat warna seragam dan empat pilihan helm (**16 kombinasi**). Bisa diatur dari menu atau saat Pause dan tersimpan lokal.
-- **Hutan yang lebih hidup**: vegetasi, hembusan angin, asap, partikel, efek api/bara, hujan dan perubahan tampilan tanah basah.
-- **Posko operasi yang dapat dimasuki** dengan meja, radio, papan taktis, perlengkapan, lampu indikator, dan **pintu otomatis beranimasi**. Pintu membuka ketika pemain mendekat, bertahan terbuka selama pemain di dalam/dekat posko, dan baru menutup setelah area aman. Mekanisme tombol F manual **sudah dihapus**.
+A cell can have surface fire and embers at the same time, so both branches can run in one tick. Firebreaks and well cells stop both kinds of spread.
 
-### HUD, peta & navigasi
-- **HUD bertema hutan**: kartu informasi air, suhu, angin, hujan, hotspot, bara, lahan aman, logistik, dan kondisi petak dengan visual bergaya game modern.
-- **Tactical Radar / minimap** dengan penanda posisi dan arah pemain, api, sumur, pos, serta efek radar dan peringatan.
-- **Peta operasi besar `[M]`** untuk membaca kondisi hutan dan penanda misi.
-- **Panduan navigasi `[H]`**: beralih antara OFF → Hotspot → Sumur Air → Pos Pengamatan → OFF.
-- **Panah tujuan beranimasi** pada peta/radar, serta **panah 3D berujung segitiga** yang mengikuti kamera FPS/TPP.
-- **Pengaturan tampil/sembunyi panah depan pemain** melalui Pengaturan atau Pause; penunjuk pada peta tetap tersedia walaupun panah 3D disembunyikan.
-- **Perubahan cuaca selama misi** dan panel objektif/tutorial sebagai bantuan pengambilan keputusan.
+**Surface fire and embers.** Spraying water removes surface fire but leaves embers in place. If the soil is dry enough, those embers can relight the surface. New fires can also create embers when the peat is deep or the risk is high. The peat lance is the player's tool for clearing embers.
 
-### Audio & pengalaman visual
-- **Dua musik instrumental orisinal** yang dihasilkan secara prosedural: suasana menu lebih tenang dan gameplay lebih bersemangat. Musik diatur relatif pelan agar efek lingkungan tetap terdengar.
-- **Audio lingkungan**: angin, hujan, kebakaran, semprotan air, dan suara guntur; beberapa efek menggunakan penempatan suara 3D.
-- **Badai dan petir 3D** dengan kilatan, guntur tertunda, dan cipratan hujan. Atap posko melindungi area di bawahnya dari tetesan dan riak. Gunakan **F9** untuk memicu pratinjau petir saat misi aktif.
-- **Cinematic Mode `[F10]`** untuk menjelajah/menangkap gambar tanpa HUD.
-- **Screenshot `[F12]`** tersimpan sebagai PNG di `user://screenshots`.
-- **Fullscreen `[F11]`**, penanganan fokus mouse, jendela yang dapat diubah ukuran, dan preset kualitas grafis **Low, Medium, High, dan Ultra**. Pada Forward+, Ultra menambahkan bayangan yang lebih lembut, pencahayaan tidak langsung, dan kabut volumetrik yang mengikuti cuaca. Pilih preset melalui **Pengaturan** di menu utama atau menu jeda.
+**Weather.** Neighbours downwind are more likely to ignite, and stronger wind increases the effect. Rain lowers the chance of spread. Every 40 seconds of play, the game picks a wind shift, rain or a heat wave, then updates the risk of every cell.
 
-### Menu & hasil misi
-- **Cinematic Main Menu** berlatar foto hutan dan menampilkan pilihan operasi serta kartu informasi skenario.
-- **Logo Satria Gambut asli tetap digunakan**, dengan framing dan tipografi judul yang dibuat lebih menonjol.
-- Semua pilihan tetap tersedia: **Mulai Operasi, Pilih Skenario, Panduan & SOP, Kustomisasi Helm & Seragam, Pengaturan, Credits, Keluar**.
-- **Pause dan akhiri misi sukarela**: pemain dapat memilih **Akhiri Misi & Lihat Evaluasi** tanpa langsung kembali ke menu. Sesi berstatus `ABORTED` dan tidak memperoleh medali/rekor kemenangan.
-- **Evaluasi lengkap**: statistik durasi, penggunaan air, hotspot, bara, kondisi pos, area aman/hangus, estimasi karbon, skor/medali apabila berlaku, serta rekor lokal.
-- **Mission Telemetry**: sampel selama operasi (sekitar setiap 5 detik), grafik perkembangan misi, dan ekspor **CSV + JSON** ke `user://mission_reports`.
-- **Audio, tampilan, kostum, dan preferensi navigasi** disimpan secara lokal antar sesi.
+**PFVI.** The game combines four values into one score. The weights below are the ones used in this game.
 
-## Riwayat pengembangan
+| Factor | Maximum points |
+| :--- | ---: |
+| Low soil moisture | 110 |
+| Deep water table | 90 |
+| High temperature | 60 |
+| Low rainfall | 40 |
 
-| Versi | Peningkatan utama |
-| :--- | :--- |
-| **V1–V2** | Penyempurnaan gameplay, interaksi, navigasi, penilaian dan pencatatan rekor lokal. |
-| **V3–V3.1** | Lingkungan hutan lebih hidup dan perbaikan vegetasi yang bereaksi terhadap angin. |
-| **V4–V4.3** | Efek kebakaran lanjutan dan perbaikan fullscreen, fokus input, serta ukuran jendela responsif. |
-| **V5** | Audio lingkungan imersif: suara hutan, hujan, angin, dan kebakaran. |
-| **V6** | Petir, guntur, badai, cipratan hujan, dan gambut yang tampak basah. |
-| **V7** | Cinematic Mode dan screenshot PNG untuk dokumentasi permainan. |
-| **V8** | Analitik misi, grafik perjalanan operasi, dan ekspor CSV/JSON. |
-| **V8.1** | Penghentian misi sukarela dengan evaluasi hasil sementara. |
-| **V8.2** | Kamera FPS/TPP, karakter awal TPP, radar modern dan peta taktis besar. |
-| **V8.3** | Animasi alat TPP, model petugas lebih detail, kostum helm/seragam, radar, dan posko yang dapat dimasuki. |
-| **V8.4** | Perbaikan pohon/collider pada posko, musik menu/gameplay orisinal, dan arah alat mengikuti petak sasaran. |
-| **V8.5** | Modern Tactical HUD, rute dan panah navigasi H, opsi menyembunyikan panah 3D, serta perbaikan sistem musik. |
-| **V8.6** | Menu sinematik dengan logo asli, peningkatan submenu, panah segitiga, dan pintu posko otomatis beranimasi dengan perlindungan collision. |
+**Winning and losing.** The player wins when no flames or embers remain. The mission fails if the observation post burns, or if more than half of the land is burning or burnt.
 
-Pembaruan setelah V8.6 mencakup HUD bertema hutan, regu pemadam, bantuan helikopter, grafis Ultra, dan perlindungan posko saat badai.
+The code is in [`grid_simulator.gd`](simulation/model/grid_simulator.gd), [`peat_cell_data.gd`](simulation/model/peat_cell_data.gd) and [`pfvi_calculator.gd`](simulation/model/pfvi_calculator.gd). The weather events are in [`mission_director.gd`](simulation/mission_director.gd).
 
-## Kontrol
+## Architecture
 
-| Tombol | Fungsi |
-| :--- | :--- |
-| `W` `A` `S` `D` | Bergerak |
-| `Shift` | Berlari |
-| `Space` | Melompat |
-| `Mouse` | Melihat/mengarahkan bidikan |
-| `Klik kiri` / tahan | Menggunakan alat yang dipilih |
-| `1`, `2`, `3` | Sekat Api, Semprot Air, Tombak Gambut |
-| `Tab` | Mengaktifkan/menonaktifkan Thermal |
-| `E` | Isi ulang air dari sumur ketika dekat |
-| `V` | Ganti kamera FPS / TPP |
-| `M` | Buka/tutup Peta Operasi, pilih sasaran untuk regu atau helikopter |
-| `H` | Ganti mode panduan navigasi |
-| `Esc` | Pause / menutup peta bila sedang terbuka |
-| `F9` | Pratinjau efek petir |
-| `F10` | Mode sinematik |
-| `F11` | Fullscreen |
-| `F12` | Screenshot PNG |
-
-Pintu posko terbuka otomatis saat pemain mendekat dan menutup setelah pemain menjauh dari area pintu.
-
-## Struktur proyek
+Simulation rules are kept apart from the 3D view. When a cell changes, the simulator sends a signal through `EventBus`, and the view and interface react to it.
 
 ```text
 satria-gambut/
-├── project.godot
-├── core/
-│   ├── event_bus.gd              # Event komunikasi antar sistem
-│   ├── game_state.gd             # Skenario, status misi, rekor & preferensi
-│   └── audio_manager.gd          # Efek audio dan musik prosedural offline
+├── core/              # Event bus, game state, audio
 ├── simulation/
-│   ├── model/                    # PeatCellData, PFVI, GridSimulator
-│   ├── npc/                      # Regu pemadam, penugasan dan patroli
-│   ├── player/
-│   │   ├── player_controller_3d.gd
-│   │   ├── firefighter_avatar_3d.gd
-│   │   ├── held_tools_3d.gd
-│   │   └── navigation_world_arrow_3d.gd
-│   ├── view/                     # Visualisasi terrain, vegetasi, posko, VFX
-│   ├── mission_director.gd       # Objektif, tutorial, navigasi, cuaca
-│   ├── mission_telemetry.gd      # Statistik dan ekspor laporan misi
-│   └── cinematic_capture.gd     # Screenshot dan mode sinematik
-├── environment/
-│   ├── props/                    # Sumur, posko yang dapat dimasuki, properti
-│   ├── audio/                    # Audio lingkungan
-│   └── vfx/                      # Api, hujan, petir dan helikopter
-├── ui/
-│   ├── main_menu/                # Menu sinematik, submenu, skenario & kostum
-│   ├── planning/                 # Peta PFVI dan peletakan sumur
-│   ├── hud/                      # HUD, radar, peta dan indikator alat
-│   ├── pause/                    # Jeda, kostum, pengaturan, berhenti sukarela
-│   └── evaluation/               # Ringkasan, grafik, ekspor misi
-├── scenes/                       # Koordinator scene simulasi
-├── tests/                        # Uji gameplay headless
-├── tools/                        # Enum alat dan ToolManager
-└── assets/
-    ├── audio/
-    ├── models/
-    └── textures/                 # Termasuk logo asli Satria Gambut
+│   ├── model/         # Fire grid, peat cells, PFVI
+│   ├── view/          # Terrain, vegetation, shaders
+│   ├── player/        # Movement, cameras, avatar, held tools
+│   └── npc/           # AI firefighters
+├── environment/       # Props, ambient audio, fire and weather effects
+├── tools/             # Tool types and selection
+├── ui/                # Menu, planning, HUD, pause, evaluation
+├── scenes/            # Main scene that connects the systems
+├── tests/             # Headless smoke test and UI preview scripts
+├── assets/            # Models, textures, fonts, sounds
+└── docs/              # README images and archived notes
 ```
 
-## Instalasi dan menjalankan proyek
+## Getting started
 
-Gunakan **Godot 4.7.2 Standard** di Windows. Proyek memakai GDScript, Jolt Physics, dan renderer **Forward+** pada desktop.
+You need [Godot 4.7.2 Standard](https://godotengine.org/) on Windows.
 
-1. Clone repositori dengan Git atau pilih **Code → Download ZIP** pada halaman repositori dan ekstrak isinya.
+1. Clone the repository:
 
    ```bash
-   git clone https://github.com/AlGibran18/ProjekAkhir-KomGraf-SatriaGambut.git
+   git clone https://github.com/AlGibran18/satria-gambut.git
    ```
 
-2. Di Godot Project Manager, pilih **Import** dan buka `project.godot` dari folder proyek.
-3. Tunggu impor aset selesai, lalu tekan **F5**. Pilih skenario dan mulai operasi dari menu utama.
+2. In the Godot Project Manager, choose **Import** and open `project.godot`.
+3. Wait for the assets to import, then press **F5**.
 
-Folder `.godot` berisi cache yang dibuat ulang oleh editor. Setelah proyek dan aset tersedia di komputer, permainan berjalan offline.
+The game runs offline once the project is on your computer.
 
-### Ekspor ke aplikasi Windows (.exe)
+<details>
+<summary>Export a Windows build</summary>
 
-1. Di editor, buka **Project → Export** dan tambahkan preset **Windows Desktop**.
-2. Pasang export templates yang sesuai dengan versi Godot.
-3. Pilih lokasi keluaran, lalu ekspor. Aktifkan **Embed PCK** jika data game ingin disatukan ke dalam executable.
+1. Install the export templates for your Godot version.
+2. Open **Project → Export** and add a **Windows Desktop** preset. The repository does not include one.
+3. Turn on **Embed PCK** if you want a single `.exe`, then export.
 
-### Uji gameplay
+</details>
 
-Dari folder yang berisi `project.godot`, jalankan perintah berikut dengan executable Godot yang tersedia sebagai `godot` di terminal.
+## Controls
 
-```powershell
+Move with `W` `A` `S` `D`, aim with the mouse, and hold left click to use a tool. Keys `1`, `2` and `3` choose a tool, and `Tab` turns on thermal view.
+
+<details>
+<summary>All controls</summary>
+
+| Key | Action |
+| :--- | :--- |
+| `W` `A` `S` `D` | Move |
+| `Shift` | Run |
+| `Space` | Jump |
+| Mouse | Look and aim |
+| Left click (click or hold) | Use the selected tool |
+| `1` / `2` / `3` | Firebreak / water spray / peat lance |
+| `Tab` | Thermal view on or off |
+| `E` | Refill water near a well |
+| `V` | Switch between first and third person |
+| `M` | Open or close the operations map |
+| `H` | Change navigation target: hotspot, well, observation post or off |
+| `Esc` | Pause, or close the map |
+| `F9` | Preview lightning |
+| `F10` | Cinematic mode without the HUD |
+| `F11` | Fullscreen |
+| `F12` | Save a PNG screenshot |
+
+</details>
+
+## Testing
+
+After a fresh clone, import the assets once:
+
+```bash
+godot --headless --path . --import
+```
+
+Then run the smoke test:
+
+```bash
 godot --headless --path . res://tests/gameplay_smoke_test.tscn
 ```
 
-Tes memeriksa tutorial, pemadaman permukaan dan bara, respons regu, pembukaan bantuan helikopter, serta kondisi menang dan kalah. Hasil sukses menampilkan `ALL SMOKE TESTS PASSED`.
+It checks the tutorial, surface fire and ember handling, crew spraying, the helicopter unlock, finite well water, and win and loss states across the three scenarios. A successful run prints `ALL SMOKE TESTS PASSED`. It does not test graphics or frame rate.
 
-## Dokumentasi pengembangan
+## Limitations
 
-- [Perubahan gameplay](GAMEPLAY_ENHANCEMENT.md)
-- [Badai dan guntur](GAMEPLAY_V6_STORM.md)
-- [Mode sinematik dan tangkapan layar](GAMEPLAY_V7_CINEMATIC.md)
-- [Analitik misi](GAMEPLAY_V8_ANALYTICS.md) dan [evaluasi saat misi diakhiri lebih awal](GAMEPLAY_V8_1_VOLUNTARY_STOP.md)
-- [Kamera FPS/TPP dan peta operasi](GAMEPLAY_V8_2_CAMERA_MAP.md)
-- [Karakter dan posko](GAMEPLAY_V8_3_TPP_CUSTOM_OUTPOST.md), [musik dan bidikan](GAMEPLAY_V8_4_OUTPOST_MUSIC_AIM.md)
-- [Panduan navigasi](GAMEPLAY_V8_5_HUD_NAVIGATION.md) dan [pintu otomatis](GAMEPLAY_V8_6_MENU_DOOR_ARROW.md)
-- [HUD bertema hutan](UI_V9_JUNGLE_HUD.md)
+- The PFVI score and fire simulation are for education. They have not been validated and cannot predict real fires.
+- Carbon figures, scores and mission reports are game values, not field measurements.
+- Fire spread and weather use random events, so two runs of the same scenario can differ.
 
-## Kredit dan referensi
+## Team
 
-- **Mesin game:** [Godot Engine](https://godotengine.org/) 4.7.2.
-- **Aset alam 3D:** *Stylized Nature MegaKit* oleh Quaternius dan *Nature Kit* oleh Kenney (aset CC0 yang digunakan proyek).
-- **Tekstur PBR, panorama HDR, dan foto latar menu:** Poly Haven (CC0 1.0). [Daftar aset dan sumber](assets/textures/field/SOURCES.txt)
-- **Musik menu dan gameplay:** instrumental prosedural orisinal, dibuat untuk proyek.
-- **Landasan edukatif:** pendekatan PFVI dan kajian risiko kebakaran gambut; seluruh angka dalam game adalah **simulasi untuk pembelajaran**, bukan data observasi lapangan.
+Konoha group, Computer Graphics class TIF-F:
 
-## Anggota Tim Kelompok Konoha Komputer Grafis TIF-F:
+- Muhammad Fakhri Aldiansyah (team lead)
+- Mochammad Fani Al Gibran
+- Erza Hanif Pramudita Hanggara
+- Muhammad Sulthon Aulia Wijaya
 
-- Ketua: Muhammad Fakhri Aldiansyah - 245150201111049
-- Daftar Anggota: 
-- Mochammad Fani Al Gibran - 245150207111008
-- Erza Hanif Pramudita Hanggara - 245150200111038
-- Muhammad Sulthon Aulia Wijaya - 245150207111103
----
+## Credits
 
-<p align="center"><strong>SATRIA GAMBUT</strong><br/>Jelajahi • Lindungi • Padamkan</p>
+- **Engine:** [Godot Engine](https://godotengine.org/) 4.7.2
+- **3D nature assets:** *Stylized Nature MegaKit* by Quaternius and *Nature Kit* by Kenney (CC0 1.0)
+- **PBR textures, HDR panorama and menu background:** Poly Haven (CC0 1.0), with a [full source list](assets/textures/field/SOURCES.txt)
+- **Fonts:** [Lilita One](assets/fonts/LilitaOne-OFL.txt) and [Barlow Condensed](assets/fonts/BarlowCondensed-OFL.txt) (SIL OFL 1.1)
+- **Music:** original procedural tracks made for this project
+- **PFVI reference:** peat fire risk research by the University of Nottingham, ITB and IPB, as listed on the in-game credits screen
+
+<details>
+<summary>Version history (V1 to V8.6)</summary>
+
+| Version | Main changes |
+| :--- | :--- |
+| V1–V2 | Gameplay, interaction, navigation, scoring and local records ([notes](docs/history/GAMEPLAY_ENHANCEMENT.md)) |
+| V3–V3.1 | Livelier forest and plants that move in the wind |
+| V4–V4.3 | Better fire effects, fullscreen, input focus and window resizing |
+| V5 | Forest, rain, wind and fire sounds |
+| V6 | Lightning, thunder, rain splashes and wet peat ([notes](docs/history/GAMEPLAY_V6_STORM.md)) |
+| V7 | Cinematic mode and PNG screenshots ([notes](docs/history/GAMEPLAY_V7_CINEMATIC.md)) |
+| V8 | Mission analytics with CSV and JSON export ([notes](docs/history/GAMEPLAY_V8_ANALYTICS.md)) |
+| V8.1 | End a mission early and see partial results ([notes](docs/history/GAMEPLAY_V8_1_VOLUNTARY_STOP.md)) |
+| V8.2 | First and third-person cameras, radar and large map ([notes](docs/history/GAMEPLAY_V8_2_CAMERA_MAP.md)) |
+| V8.3 | Tool animations, outfits and an outpost you can enter ([notes](docs/history/GAMEPLAY_V8_3_TPP_CUSTOM_OUTPOST.md)) |
+| V8.4 | Outpost fixes, original music and tools that follow the aim ([notes](docs/history/GAMEPLAY_V8_4_OUTPOST_MUSIC_AIM.md)) |
+| V8.5 | New tactical HUD and navigation guide ([notes](docs/history/GAMEPLAY_V8_5_HUD_NAVIGATION.md)) |
+| V8.6 | Cinematic menu and automatic outpost door ([notes](docs/history/GAMEPLAY_V8_6_MENU_DOOR_ARROW.md)) |
+
+Later updates added the forest-themed HUD ([notes](docs/history/UI_V9_JUNGLE_HUD.md)), firefighting crew, helicopter support, Ultra graphics and storm shelter at the outpost.
+
+</details>
