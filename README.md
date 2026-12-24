@@ -185,10 +185,10 @@ It checks the tutorial, surface fire and ember handling, crew spraying, the heli
 
 Konoha group, Computer Graphics class TIF-F:
 
-- Muhammad Fakhri Aldiansyah (team lead)
-- Mochammad Fani Al Gibran
-- Erza Hanif Pramudita Hanggara
-- Muhammad Sulthon Aulia Wijaya
+- **Muhammad Fakhri Aldiansyah** (team lead): team documentation
+- **Mochammad Fani Al Gibran**: main feature developer from V1 to V8.6 and later updates. Work includes missions and weather, audio, storms, telemetry, cameras and navigation, the firefighter model and shaders, AI crew, helicopter support and the smoke test
+- **Erza Hanif Pramudita Hanggara**: documentation and in-game credits
+- **Muhammad Sulthon Aulia Wijaya**: first playable version, including the core fire simulation and PFVI model, plus the forest-themed interface and fire balancing
 
 ## Credits
 

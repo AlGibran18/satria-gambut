@@ -185,10 +185,10 @@ Tes ini memeriksa tutorial, penanganan api permukaan dan bara, semprotan regu, s
 
 Kelompok Konoha, kelas Komputer Grafis TIF-F:
 
-- Muhammad Fakhri Aldiansyah (ketua)
-- Mochammad Fani Al Gibran
-- Erza Hanif Pramudita Hanggara
-- Muhammad Sulthon Aulia Wijaya
+- **Muhammad Fakhri Aldiansyah** (ketua): dokumentasi tim
+- **Mochammad Fani Al Gibran**: pengembang fitur utama dari V1 sampai V8.6 dan pembaruan berikutnya. Pekerjaannya mencakup misi dan cuaca, audio, badai, telemetri, kamera dan navigasi, model petugas dan shader, regu AI, bantuan helikopter, dan smoke test
+- **Erza Hanif Pramudita Hanggara**: dokumentasi dan kredit dalam game
+- **Muhammad Sulthon Aulia Wijaya**: versi awal yang bisa dimainkan, termasuk inti simulasi api dan model PFVI, serta antarmuka bertema hutan dan penyeimbangan api
 
 ## Kredit
 
