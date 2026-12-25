@@ -17,6 +17,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/AlGibran18/satria-gambut/releases/latest"><img src="https://img.shields.io/github/v/release/AlGibran18/satria-gambut?style=for-the-badge&amp;label=Download%20for%20Windows&amp;color=2E7D32" alt="Download Satria Gambut for Windows" height="42" /></a>
+  <br />
+  <sub>Free, no installation needed. Extract the ZIP and run <code>SatriaGambut.exe</code>.</sub>
+</p>
+
+<p align="center">
   <img src="docs/images/gameplay-third-person.webp" alt="Third-person view of a firefighter in a yellow helmet facing burning trees, with a minimap, water gauge and tool icons on screen" width="100%" />
   <br />
   <sub>Third-person view of a spreading fire. This scene and the first-person and thermal views below were set up with a script.</sub>
@@ -108,6 +114,12 @@ satria-gambut/
 ```
 
 ## Getting started
+
+### Play the game
+
+Download the ZIP from the [latest release](https://github.com/AlGibran18/satria-gambut/releases/latest), extract it and run `SatriaGambut.exe` on 64-bit Windows. SmartScreen may show a warning because the file is not code-signed.
+
+### Open the project
 
 You need [Godot 4.7.2 Standard](https://godotengine.org/) on Windows.
 

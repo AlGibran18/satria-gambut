@@ -17,6 +17,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/AlGibran18/satria-gambut/releases/latest"><img src="https://img.shields.io/github/v/release/AlGibran18/satria-gambut?style=for-the-badge&amp;label=Unduh%20untuk%20Windows&amp;color=2E7D32" alt="Unduh Satria Gambut untuk Windows" height="42" /></a>
+  <br />
+  <sub>Gratis, tanpa instalasi. Ekstrak ZIP lalu jalankan <code>SatriaGambut.exe</code>.</sub>
+</p>
+
+<p align="center">
   <img src="docs/images/gameplay-third-person.webp" alt="Petugas pemadam berhelm kuning terlihat dari belakang menghadap pepohonan yang terbakar, dengan minimap, pengukur air, dan ikon alat di layar" width="100%" />
   <br />
   <sub>Tampilan orang ketiga saat api menyebar. Adegan ini serta tampilan FPS dan thermal di bawah diatur dengan skrip.</sub>
@@ -107,7 +113,13 @@ satria-gambut/
 └── docs/              # Gambar README dan arsip catatan
 ```
 
-## Menjalankan proyek
+## Memulai
+
+### Mainkan game
+
+Unduh ZIP dari [rilis terbaru](https://github.com/AlGibran18/satria-gambut/releases/latest), ekstrak, lalu jalankan `SatriaGambut.exe` di Windows 64-bit. SmartScreen mungkin menampilkan peringatan karena file belum ditandatangani secara digital.
+
+### Buka proyek
 
 Anda memerlukan [Godot 4.7.2 Standard](https://godotengine.org/) di Windows.
 
