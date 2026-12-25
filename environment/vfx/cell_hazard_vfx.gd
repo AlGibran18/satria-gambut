@@ -48,6 +48,7 @@ func _create_flying_embers() -> void:
 	process.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
 	process.emission_box_extents = Vector3(0.75, 0.2, 0.75)
 	process.direction = Vector3.UP
+	process.particle_flag_align_y = true
 	process.spread = 35.0
 	process.initial_velocity_min = 1.0
 	process.initial_velocity_max = 3.0
@@ -57,13 +58,8 @@ func _create_flying_embers() -> void:
 	process.color = Color(1.0, 0.50, 0.12, 0.94)
 	ember_sparks.process_material = process
 	var mesh: QuadMesh = QuadMesh.new()
-	mesh.size = Vector2(0.09, 0.14)
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	mat.albedo_color = Color(1.0, 0.50, 0.14, 0.90)
-	mesh.material = mat
+	mesh.size = Vector2(0.10, 0.20)
+	mesh.material = preload("res://environment/vfx/flying_ember.tres")
 	ember_sparks.draw_pass_1 = mesh
 	add_child(ember_sparks)
 
@@ -103,6 +99,7 @@ func update_state(cell: PeatCellData, thermal_active: bool, wind_dir: Vector2, c
 		tree_flames.position = tree_base + Vector3.UP * climb * 0.5
 		trunk_shell.position = tree_flames.position
 		trunk_shell.scale = Vector3(1.0, climb, 1.0)
+		trunk_shell.set_instance_shader_parameter("flame_height", climb)
 		var fuel: ParticleProcessMaterial = tree_flames.process_material as ParticleProcessMaterial
 		var width: float = lerpf(0.26, 0.9, last_intensity)
 		fuel.emission_box_extents = Vector3(width, climb * 0.5, width)

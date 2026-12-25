@@ -7,7 +7,7 @@ void vertex() {
 	age = clamp(INSTANCE_CUSTOM.y, 0.0, 1.0);
 	seed = fract(float(INSTANCE_ID) * 0.618034);
 	face_camera(VERTEX, MODEL_MATRIX, VIEW_MATRIX, MODELVIEW_MATRIX);
-	VERTEX.xy *= mix(1.05, 0.62, age);
+	VERTEX.xy *= mix(1.05, 0.62, age) * vec2(mix(0.72, 1.18, seed), mix(1.22, 0.78, seed));
 }
 
 void fragment() {
@@ -20,10 +20,10 @@ void fragment() {
 	float flame_sheet = smoothstep(0.16, 0.65, fold + (1.0 - h) * 0.30);
 	float heat = clamp(body * 1.15 + fold * 0.45 - age * 0.22, 0.0, 1.0);
 	ALBEDO = mix(mix(vec3(0.66,0.028,0.002), vec3(1.0,0.23,0.012), heat),
-		vec3(1.0,0.64,0.11), smoothstep(0.68,1.0,heat));
+		vec3(1.0,0.58,0.10), smoothstep(0.72,1.0,heat));
 	if (!OUTPUT_IS_SRGB) {
-		ALBEDO *= mix(1.05, 2.28, heat * heat);
+		ALBEDO *= mix(0.95, 1.95, heat * heat);
 	}
-	ALPHA = flame_sheet * smoothstep(0.0,0.32,body) * smoothstep(0.01,0.25,h + 0.16 * (fold - 0.5)) * smoothstep(0.0,0.05,h)
+	ALPHA = flame_sheet * smoothstep(0.0,0.32,body) * smoothstep(0.01,0.25,h + 0.16 * (fold - 0.5)) * smoothstep(0.0, 0.16, h - axis * axis * 0.10)
 		* smoothstep(0.0,0.09,age) * (1.0 - smoothstep(0.62,1.0,age));
 }

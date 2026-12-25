@@ -5,7 +5,7 @@ extends Node3D
 @onready var shovel_model: Node3D = $ShovelModel
 @onready var nozzle_model: Node3D = $NozzleModel
 @onready var peat_spear_model: Node3D = $PeatSpearModel
-@onready var water_jet_particles: GPUParticles3D = $NozzleModel/WaterJetParticles
+@onready var water_jet: WaterJet3D = $NozzleModel/WaterJet
 
 var base_position: Vector3 = Vector3(0.32, -0.28, -0.52)
 var bob_time: float = 0.0
@@ -20,8 +20,6 @@ var has_aim_target: bool = false
 func _ready() -> void:
 	position = base_position
 	EventBus.tool_selected.connect(_on_tool_selected)
-	EventBus.graphics_quality_changed.connect(_on_quality_changed)
-	_on_quality_changed(int(GameState.current_graphics_quality))
 	EventBus.tool_action_performed.connect(_on_tool_action_performed)
 	_on_tool_selected(GameState.current_tool)
 
@@ -29,20 +27,15 @@ func set_aim_target(world_target: Vector3, valid: bool) -> void:
 	aim_target = world_target
 	has_aim_target = valid
 
-func _on_quality_changed(quality: int) -> void:
-	if water_jet_particles == null:
-		return
-	var ratios: Array[float] = [0.40, 0.75, 1.0]
-	water_jet_particles.amount_ratio = ratios[clampi(quality, 0, 2)]
-
 func apply_mouse_sway(relative: Vector2) -> void:
 	sway_target.x = clampf(sway_target.x - relative.x * 0.0012, -0.045, 0.045)
 	sway_target.y = clampf(sway_target.y + relative.y * 0.0012, -0.045, 0.045)
 
 func set_movement_state(is_moving: bool, is_acting: bool) -> void:
 	is_using_continuous = is_acting and GameState.current_water > 0.0
-	if water_jet_particles != null:
-		water_jet_particles.emitting = is_using_continuous and (active_tool == ToolEnums.ToolType.SEMPROT_PERMUKAAN)
+	if water_jet != null:
+		water_jet.set_aim(aim_target, has_aim_target)
+		water_jet.set_spraying(is_using_continuous and visible and active_tool == ToolEnums.ToolType.SEMPROT_PERMUKAAN)
 
 	if is_moving:
 		bob_time += get_process_delta_time() * 9.0
@@ -92,8 +85,8 @@ func _on_tool_selected(tool_type: ToolEnums.ToolType) -> void:
 	shovel_model.visible = (tool_type == ToolEnums.ToolType.SEKAT_BAKAR)
 	nozzle_model.visible = (tool_type == ToolEnums.ToolType.SEMPROT_PERMUKAAN)
 	peat_spear_model.visible = (tool_type == ToolEnums.ToolType.TOMBAK_GAMBUT)
-	if water_jet_particles != null:
-		water_jet_particles.emitting = false
+	if water_jet != null:
+		water_jet.set_spraying(false)
 
 func _on_tool_action_performed(tool_type: ToolEnums.ToolType, _pos: Vector2i) -> void:
 	if tool_type == ToolEnums.ToolType.SEKAT_BAKAR:

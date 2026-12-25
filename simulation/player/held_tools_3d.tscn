@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://simulation/player/held_tools_3d.gd" id="1_held"]
 
-[ext_resource type="Material" path="res://environment/vfx/water_drop.tres" id="water_drop"]
+[ext_resource type="Script" path="res://environment/vfx/water_jet_3d.gd" id="water_jet"]
 
 [ext_resource type="Texture2D" path="res://assets/textures/field/cloth_color.jpg" id="cloth_color"]
 
@@ -49,12 +49,13 @@ roughness_texture = ExtResource("cloth_rough")
 roughness_texture_channel = 0
 uv1_triplanar = true
 uv1_scale = Vector3(3,3,3)
-albedo_color = Color(0.14, 0.15, 0.17, 1)
+albedo_color = Color(0.68, 0.46, 0.24, 1)
 roughness = 0.7
 
-[sub_resource type="BoxMesh" id="BoxMesh_glove"]
+[sub_resource type="CapsuleMesh" id="BoxMesh_glove"]
 material = SubResource("StandardMaterial3D_glove")
-size = Vector3(0.08, 0.075, 0.11)
+radius = 0.046
+height = 0.13
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
 albedo_texture = ExtResource("timber_color")
@@ -156,23 +157,6 @@ height = 0.16
 material = SubResource("StandardMaterial3D_brass")
 size = Vector3(0.02, 0.06, 0.1)
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_water"]
-emission_shape = 1
-particle_flag_align_y = true
-emission_sphere_radius = 0.02
-direction = Vector3(0, 0, -1)
-spread = 6.0
-initial_velocity_min = 10.0
-initial_velocity_max = 15.0
-gravity = Vector3(0, -4.5, 0)
-scale_min = 0.7
-scale_max = 1.3
-color = Color(0.45, 0.85, 1, 0.85)
-
-[sub_resource type="QuadMesh" id="QuadMesh_water"]
-material = ExtResource("water_drop")
-size = Vector2(0.063, 0.29)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pressure_blue"]
 shading_mode = 0
 albedo_color = Color(0.2, 0.75, 1, 1)
@@ -246,13 +230,9 @@ mesh = SubResource("BoxMesh_trigger")
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.18)
 mesh = SubResource("CylinderMesh_nozzle_tip")
 
-[node name="WaterJetParticles" type="GPUParticles3D" parent="NozzleModel"]
+[node name="WaterJet" type="Node3D" parent="NozzleModel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.27)
-emitting = false
-amount = 64
-lifetime = 0.55
-process_material = SubResource("ParticleProcessMaterial_water")
-draw_pass_1 = SubResource("QuadMesh_water")
+script = ExtResource("water_jet")
 
 [node name="PeatSpearModel" type="Node3D" parent="."]
 visible = false

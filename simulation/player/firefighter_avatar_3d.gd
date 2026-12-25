@@ -12,7 +12,7 @@ var left_leg: Node3D
 var right_leg: Node3D
 var left_arm: Node3D
 var right_arm: Node3D
-var spray_particles: GPUParticles3D
+var water_jet: WaterJet3D
 var dig_dust: GPUParticles3D
 var tool_mount: Node3D
 var tool_meshes: Array[MeshInstance3D] = []
@@ -23,6 +23,8 @@ var action_clock: float = 0.0
 var aim_target_world: Vector3 = Vector3.ZERO
 var has_aim_target: bool = false
 var action_pulse: float = 0.0
+var body: Node3D
+var torso: Node3D
 
 var uniform_material: StandardMaterial3D
 var helmet_material: StandardMaterial3D
@@ -30,6 +32,8 @@ var helmet_material: StandardMaterial3D
 func _ready() -> void:
 	var responder: Node3D = preload("res://assets/models/peat_responder.glb").instantiate() as Node3D
 	add_child(responder)
+	body = responder
+	torso = responder.get_node("Torso")
 	left_leg = responder.get_node("LeftLeg")
 	right_leg = responder.get_node("RightLeg")
 	left_arm = responder.get_node("LeftArm")
@@ -47,7 +51,7 @@ func _ready() -> void:
 					model.set_surface_override_material(surface, uniform_material)
 				"Steel":
 					model.set_surface_override_material(surface, brushed_metal)
-				"Trousers", "Canvas":
+				"Trousers", "Canvas", "Hood", "Glove":
 					var textile: StandardMaterial3D = preload("res://assets/textures/field/cloth.tres").duplicate()
 					textile.albedo_color = material.albedo_color
 					model.set_surface_override_material(surface, textile)
@@ -82,34 +86,36 @@ func animate_movement(delta: float, is_moving: bool, sprinting: bool) -> void:
 	var left_pose: float = -sin(stride) * amount * 0.65
 	var right_pose: float = sin(stride) * amount * 0.65
 	if dig_timer > 0.0:
-		left_pose = -0.85 + sin(action_clock * 15.0) * 0.40
-		right_pose = -0.95 + sin(action_clock * 15.0) * 0.40
+		left_pose = 0.85 + sin(action_clock * 15.0) * 0.40
+		right_pose = 0.95 + sin(action_clock * 15.0) * 0.40
 	elif is_using_tool:
 		if active_tool == ToolEnums.ToolType.SEMPROT_PERMUKAAN:
-			left_pose = -1.02 + sin(action_clock * 11.0) * 0.04
-			right_pose = -1.18 + sin(action_clock * 11.0) * 0.05
+			left_pose = 1.24 + sin(action_clock * 11.0) * 0.03
+			right_pose = 1.08 + sin(action_clock * 11.0) * 0.05
 		elif active_tool == ToolEnums.ToolType.TOMBAK_GAMBUT:
-			left_pose = -0.67 + sin(action_clock * 13.0) * 0.11
-			right_pose = -0.81 + sin(action_clock * 13.0) * 0.11
-	if has_aim_target and (is_using_tool or dig_timer > 0.0):
-		# Arms follow the highlighted grid cell: tilt up for distant/raised
-		# targets and down for close ground work, within natural pose limits.
+			left_pose = 0.80 + sin(action_clock * 13.0) * 0.08
+			right_pose = 0.67 + sin(action_clock * 13.0) * 0.11
+	var working: bool = is_using_tool or dig_timer > 0.0
+	var left_yaw: float = -0.72 if working else 0.0
+	var right_yaw: float = 0.16 if working else 0.0
+	if has_aim_target and working:
 		var local_aim: Vector3 = to_local(aim_target_world)
 		var distance_xz: float = maxf(0.2, Vector2(local_aim.x, local_aim.z).length())
 		var elevation: float = atan2(local_aim.y - 1.4, distance_xz)
 		var pitch_offset: float = clampf(elevation, -0.70, 0.55)
-		left_pose -= pitch_offset * 0.60
-		right_pose -= pitch_offset * 0.60
+		left_pose += pitch_offset * 0.60
+		right_pose += pitch_offset * 0.60
 		var turn: float = clampf(atan2(local_aim.x, maxf(0.3, -local_aim.z)), -0.48, 0.48)
-		left_arm.rotation.y = lerpf(left_arm.rotation.y, turn * 0.50, minf(1.0, delta * 11.0))
-		right_arm.rotation.y = lerpf(right_arm.rotation.y, turn * 0.55, minf(1.0, delta * 11.0))
-	else:
-		left_arm.rotation.y = lerpf(left_arm.rotation.y, 0.0, minf(1.0, delta * 11.0))
-		right_arm.rotation.y = lerpf(right_arm.rotation.y, 0.0, minf(1.0, delta * 11.0))
+		left_yaw -= turn * 0.50
+		right_yaw -= turn * 0.55
+	left_arm.rotation.y = lerpf(left_arm.rotation.y, left_yaw, minf(1.0, delta * 11.0))
+	right_arm.rotation.y = lerpf(right_arm.rotation.y, right_yaw, minf(1.0, delta * 11.0))
+	_animate_torso(delta, is_moving, sprinting, working)
 	left_arm.rotation.x = lerpf(left_arm.rotation.x, left_pose, minf(1.0, delta * 12.0))
 	right_arm.rotation.x = lerpf(right_arm.rotation.x, right_pose, minf(1.0, delta * 12.0))
-	if spray_particles != null:
-		spray_particles.emitting = visible and is_using_tool and active_tool == ToolEnums.ToolType.SEMPROT_PERMUKAAN
+	if water_jet != null:
+		water_jet.set_aim(aim_target_world, has_aim_target)
+		water_jet.set_spraying(visible and is_using_tool and active_tool == ToolEnums.ToolType.SEMPROT_PERMUKAAN)
 	if tool_mount != null:
 		if has_aim_target and (is_using_tool or dig_timer > 0.0):
 			var aim_offset: Vector3 = aim_target_world - tool_mount.global_position
@@ -120,6 +126,19 @@ func animate_movement(delta: float, is_moving: bool, sprinting: bool) -> void:
 				tool_mount.basis = Basis.looking_at(local_offset, local_up)
 		else:
 			tool_mount.quaternion = tool_mount.quaternion.slerp(Quaternion.IDENTITY, minf(1.0, delta * 9.0))
+
+func _animate_torso(delta: float, is_moving: bool, sprinting: bool, working: bool) -> void:
+	var weight: float = minf(1.0, delta * 9.0)
+	var lean: float = 0.0
+	if working:
+		lean = -0.07
+	elif is_moving:
+		lean = -0.13 if sprinting else -0.05
+	var bounce: float = absf(cos(stride)) * (0.045 if sprinting else 0.025) if is_moving else 0.0
+	body.rotation.x = lerpf(body.rotation.x, lean, weight)
+	body.position.y = lerpf(body.position.y, bounce, weight)
+	torso.rotation.y = lerpf(torso.rotation.y, sin(stride) * 0.07 if is_moving else 0.0, weight)
+	torso.scale.z = 1.0 + sin(action_clock * 1.9) * 0.008
 
 func _tool_metal(tint: Color) -> Material:
 	var m: StandardMaterial3D = preload("res://assets/textures/field/alloy.tres").duplicate()
@@ -160,27 +179,10 @@ func _build_equipped_tools() -> void:
 	nozzle_head.position.y = -(NOZZLE_BARREL_LENGTH + NOZZLE_TIP_LENGTH) * 0.5
 	nozzle_head.material_override = gold
 	nozzle.add_child(nozzle_head)
-	spray_particles = GPUParticles3D.new()
-	spray_particles.name = "TPPWaterJet"
-	spray_particles.amount = 95
-	spray_particles.lifetime = 0.32
-	spray_particles.emitting = false
-	spray_particles.position.z = -(NOZZLE_BARREL_LENGTH + NOZZLE_TIP_LENGTH)
-	spray_particles.visibility_aabb = AABB(Vector3(-4, -4, -10), Vector3(8, 8, 12))
-	var process_mat: ParticleProcessMaterial = ParticleProcessMaterial.new()
-	process_mat.direction = Vector3(0, 0, -1)
-	process_mat.particle_flag_align_y = true
-	process_mat.spread = 6.0
-	process_mat.initial_velocity_min = 8.0
-	process_mat.initial_velocity_max = 13.0
-	process_mat.gravity = Vector3(0, -5.0, 0)
-	process_mat.color = Color(0.56, 0.86, 1.0, 0.78)
-	spray_particles.process_material = process_mat
-	var quad: QuadMesh = QuadMesh.new()
-	quad.size = Vector2(0.060, 0.25)
-	quad.material = preload("res://environment/vfx/water_drop.tres")
-	spray_particles.draw_pass_1 = quad
-	tool_mount.add_child(spray_particles)
+	water_jet = WaterJet3D.new()
+	water_jet.name = "TPPWaterJet"
+	water_jet.position.z = -(NOZZLE_BARREL_LENGTH + NOZZLE_TIP_LENGTH)
+	tool_mount.add_child(water_jet)
 	_create_dig_dust()
 
 func apply_outfit() -> void:
@@ -190,8 +192,8 @@ func apply_outfit() -> void:
 func set_action_state(tool: ToolEnums.ToolType, continuous: bool) -> void:
 	active_tool = tool
 	is_using_tool = continuous
-	if spray_particles != null and not continuous:
-		spray_particles.emitting = false
+	if water_jet != null and not continuous:
+		water_jet.set_spraying(false)
 	_update_equipped_tool()
 
 func _on_tool_changed(tool: ToolEnums.ToolType) -> void:
