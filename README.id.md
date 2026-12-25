@@ -19,7 +19,7 @@
 <p align="center">
   <img src="docs/images/gameplay-third-person.webp" alt="Petugas pemadam berhelm kuning terlihat dari belakang menghadap pepohonan yang terbakar, dengan minimap, pengukur air, dan ikon alat di layar" width="100%" />
   <br />
-  <sub>Tampilan orang ketiga saat api menyebar. Adegan ini diatur dengan skrip.</sub>
+  <sub>Tampilan orang ketiga saat api menyebar. Adegan ini serta tampilan FPS dan thermal di bawah diatur dengan skrip.</sub>
 </p>
 
 ## Tentang game

@@ -19,7 +19,7 @@
 <p align="center">
   <img src="docs/images/gameplay-third-person.webp" alt="Third-person view of a firefighter in a yellow helmet facing burning trees, with a minimap, water gauge and tool icons on screen" width="100%" />
   <br />
-  <sub>Third-person view of a spreading fire. This scene was set up with a script.</sub>
+  <sub>Third-person view of a spreading fire. This scene and the first-person and thermal views below were set up with a script.</sub>
 </p>
 
 ## About
