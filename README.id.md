@@ -126,8 +126,10 @@ Game berjalan offline setelah proyek tersedia di komputer.
 <summary>Ekspor ke Windows</summary>
 
 1. Pasang export templates yang sesuai dengan versi Godot.
-2. Buka **Project → Export** dan tambahkan preset **Windows Desktop**. Repositori ini tidak menyertakan preset.
-3. Aktifkan **Embed PCK** jika ingin satu file `.exe`, lalu ekspor.
+2. Buka **Project → Export** dan pilih preset **Windows Desktop** yang sudah disertakan.
+3. Ekspor proyek. Hasilnya satu file `.exe` di `build/windows/`.
+
+GitHub Actions juga menguji dan mem-build setiap push. Push tag seperti `v1.0.0` akan membuat draf rilis berisi ZIP Windows.
 
 </details>
 

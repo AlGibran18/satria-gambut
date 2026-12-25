@@ -126,8 +126,10 @@ The game runs offline once the project is on your computer.
 <summary>Export a Windows build</summary>
 
 1. Install the export templates for your Godot version.
-2. Open **Project → Export** and add a **Windows Desktop** preset. The repository does not include one.
-3. Turn on **Embed PCK** if you want a single `.exe`, then export.
+2. Open **Project → Export** and choose the included **Windows Desktop** preset.
+3. Export the project. The result is a single `.exe` in `build/windows/`.
+
+GitHub Actions also tests and builds every push. Pushing a tag such as `v1.0.0` creates a draft release with the Windows ZIP attached.
 
 </details>
 

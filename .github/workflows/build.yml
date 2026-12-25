@@ -1,0 +1,120 @@
+# Uji headless dan build Windows di setiap push; tag v* juga membuat draf rilis.
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type == 'branch' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  windows:
+    name: Test and build Windows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Godot
+        id: godot
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-windows-x86_64-v1
+
+      - name: Download Godot
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/dl" ~/godot
+          cd "$RUNNER_TEMP/dl"
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          editor="Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          templates="Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          for file in SHA512-SUMS.txt "$editor.zip" "$templates"; do
+            curl -sSfL --retry 3 -O "$base/$file"
+          done
+          grep -F -e "  $editor.zip" -e "  $templates" SHA512-SUMS.txt | sha512sum --strict -c -
+          unzip -q "$editor.zip"
+          mv "$editor" ~/godot/godot
+          curl -sSfL --retry 3 -o ~/godot/LICENSE.txt "https://raw.githubusercontent.com/godotengine/godot/${GODOT_VERSION}-stable/LICENSE.txt"
+          target="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$target"
+          unzip -qoj "$templates" templates/version.txt templates/windows_release_x86_64.exe -d "$target"
+
+      - name: Cache imported assets
+        uses: actions/cache@v6
+        with:
+          path: .godot/imported
+          key: import-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/**', 'icon.svg*') }}
+          restore-keys: import-${{ env.GODOT_VERSION }}-
+
+      - name: Import assets
+        run: timeout 600 ~/godot/godot --headless --path . --import
+
+      - name: Smoke test
+        run: |
+          timeout 180 ~/godot/godot --headless --path . res://tests/gameplay_smoke_test.tscn 2>&1 | tee "$RUNNER_TEMP/test.log"
+          grep -q "ALL SMOKE TESTS PASSED" "$RUNNER_TEMP/test.log"
+
+      - name: Export Windows build
+        run: |
+          mkdir -p build/windows
+          timeout 600 ~/godot/godot --headless --path . --export-release "Windows Desktop" build/windows/SatriaGambut.exe
+          test -s build/windows/SatriaGambut.exe
+
+      - name: Check packed game starts
+        working-directory: ${{ runner.temp }}
+        run: |
+          timeout 120 ~/godot/godot --headless --main-pack "$GITHUB_WORKSPACE/build/windows/SatriaGambut.exe" --quit-after 120 2>&1 | tee boot.log
+          ! grep -E "SCRIPT ERROR|Parse Error|Failed loading resource|Cannot open file" boot.log
+
+      - name: Add third-party licenses
+        run: |
+          mkdir -p build/windows/licenses
+          cp assets/fonts/*-OFL.txt build/windows/licenses/
+          cp assets/textures/field/SOURCES.txt build/windows/licenses/textures-SOURCES.txt
+          cp ~/godot/LICENSE.txt build/windows/licenses/Godot-LICENSE.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SatriaGambut-windows-x86_64
+          path: build/windows
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Draft release
+    if: github.ref_type == 'tag'
+    needs: windows
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Create draft release
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name SatriaGambut-windows-x86_64 --dir SatriaGambut
+          archive="SatriaGambut-${TAG}-windows-x86_64.zip"
+          zip -qr "$archive" SatriaGambut
+          sha256sum "$archive" > "$archive.sha256"
+          gh release create "$TAG" "$archive" "$archive.sha256" --draft --verify-tag --generate-notes --title "Satria Gambut $TAG"

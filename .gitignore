@@ -2,3 +2,5 @@
 .godot/
 /android/
 tests/shots/
+# Hasil export
+/build/
