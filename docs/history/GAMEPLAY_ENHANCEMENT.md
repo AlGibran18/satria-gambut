@@ -1,6 +1,6 @@
-# Satria Gambut — Gameplay Enhancement (Experimental)
+# Satria Gambut V1 — Gameplay Enhancement
 
-Branch: `feature/gameplay-enhancement-v1`. This is an experimental set of gameplay changes, **not yet validated in Godot runtime**. Please do not merge into `main` until the verification below succeeds.
+**Status:** merged into `main` on 22 November 2026 through [pull request #1](https://github.com/AlGibran18/satria-gambut/pull/1). This note describes the first gameplay expansion. Later versions changed some of these features, so see the [main README](../../README.md) for the current game.
 
 ## Implemented
 - Mission panel showing active hotspots, protection status, mission progress, weather, and remaining water reserves.
@@ -14,18 +14,23 @@ Branch: `feature/gameplay-enhancement-v1`. This is an experimental set of gamepl
 - Headless smoke test script and CPU tick benchmark over all 3 levels.
 
 ## How to test locally
-1. Switch to the feature branch (`git fetch origin && git switch feature/gameplay-enhancement-v1`), or download ZIP of the branch from GitHub.
-2. Open `project.godot` with the configured Godot 4.x version, let assets import, press F5.
+1. Clone the repository and stay on `main`.
+2. Open `project.godot` with Godot 4.7.2, let assets import, press F5.
 3. Run smoke tests in a terminal with the Godot executable:
 
 ```powershell
-& "C:\path\to\Godot_v4.x-stable_win64_console.exe" --headless --path . res://tests/gameplay_smoke_test.tscn
+& "C:\path\to\Godot_v4.7.2-stable_win64_console.exe" --headless --path . res://tests/gameplay_smoke_test.tscn
 ```
 
 4. Record the number of PASS/FAIL messages and benchmark timings for all 3 levels. The script does **not** measure rendered FPS.
-5. Check manual acceptance cases below and record evidence before merging.
+5. Check the manual acceptance cases below.
+
+GitHub Actions also runs this smoke test on every push.
 
 ## Manual acceptance checklist
+
+This is the original checklist. Its results were not recorded here, so the boxes are left empty.
+
 - [ ] Launch main menu and select all three levels; transitions Planning -> FPS -> Victory -> next level/retry work.
 - [ ] Mission panel appears only in FPS. No HUD or pause overlap on 1280x720 and 1920x1080.
 - [ ] Tutorial steps advance when each matching tool is used; thermal toggle works both via Tab and HUD.
